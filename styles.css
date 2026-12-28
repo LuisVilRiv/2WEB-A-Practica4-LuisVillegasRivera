@@ -1,0 +1,1159 @@
+/* 1. Design tokens */
+:root {
+  --bg: #111;
+  --surface: #202020;
+  --text: #fff;
+  --muted: #c8c8c8;
+  --red: #d90429;
+  --accent: #ff3258;
+  --line: #3a3a3a;
+  --title: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: Inter, Arial, sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+  --space: clamp(1rem, 3vw, 2.25rem);
+  --max: 81rem;
+  /* Center content, with a small gutter on narrow screens. */
+  --side: max(5%, (100% - var(--max)) / 2);
+}
+
+/* 2. Global foundation */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.6 var(--body);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  font-weight: 700;
+}
+
+main a:not(.button) {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* Keyboard focus. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+dt,
+.logo {
+  font-family: var(--title);
+  line-height: .92;
+}
+
+h1 {
+  font-size: clamp(3.4rem, 8vw, 6.4rem);
+  font-weight: 900;
+}
+
+h2 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 900;
+}
+
+h3,
+dt {
+  font-size: 2rem;
+  font-style: italic;
+  font-weight: 800;
+}
+
+p {
+  color: var(--muted);
+  margin-block: .5rem;
+}
+
+.kicker {
+  font: 500 .72rem/1.5 var(--mono);
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+
+.wrap {
+  padding-inline: var(--side);
+}
+
+.section {
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+
+.section>.grid,
+.section>.split,
+.section>.journal,
+.section>.dossier,
+.scroll,
+.box,
+.rows,
+dl {
+  margin-top: var(--space);
+}
+
+.split dl,
+.split .box,
+.dossier .box {
+  margin-top: 0;
+}
+
+.ruled {
+  position: relative;
+}
+
+.ruled::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--side);
+  right: var(--side);
+  height: 2px;
+  background: var(--red);
+}
+
+.small {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+}
+
+.poster {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  max-width: 16ch;
+}
+
+/* 3. Header, navigation, and footer */
+.header,
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem var(--space);
+  padding-block: 1.15rem;
+  background: #0c0c0c;
+}
+
+.header {
+  display: grid;
+  /* Keep the nav centered between the logo and label. */
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.header nav {
+  justify-self: center;
+}
+
+.header .kicker {
+  justify-self: end;
+}
+
+.logo {
+  font-size: 1.9rem;
+  font-style: italic;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+nav ul,
+.subnav,
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+nav a {
+  font-weight: 400;
+  text-decoration: none;
+  padding-block: .35rem;
+  background: linear-gradient(var(--accent), var(--accent)) center bottom / 0 2px no-repeat;
+}
+
+nav a:hover,
+nav a:focus-visible,
+nav a[aria-current] {
+  background-size: 100% 2px;
+  color: var(--text);
+}
+
+.subnav {
+  justify-content: flex-start;
+  gap: 2rem;
+  background: #161616;
+  padding-block: .7rem;
+}
+
+.footer {
+  font-size: .875rem;
+}
+
+.footer.mark {
+  padding-top: 0;
+  background: linear-gradient(var(--bg) 8rem, #0c0c0c 8rem);
+}
+
+/* Footer line art. */
+.footer.mark::before {
+  content: "";
+  flex: 1 0 100%;
+  height: 8rem;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none' fill='none'><path d='M0 30H200L330 65H880L990 88H1200M0 36H200L330 71H880L990 94H1200M0 42H200L330 77H880L990 99H1200' stroke='%23444'/><path d='M200 30L330 65H430' stroke='%23d90429' stroke-width='2'/><path d='M1148 22l8-12m4 12l8-12m4 12l8-12m4 12l8-12' stroke='%23d90429' stroke-width='2'/></svg>") center / 100% 100% no-repeat;
+}
+
+/* 4. Home hero */
+.hero {
+  position: relative;
+  /* Keep the hero layers in their own stack. */
+  isolation: isolate;
+  min-height: clamp(32rem, 72vh, 44rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(3rem, 8vw, 6rem) 9rem;
+}
+
+.hero>img {
+  /* Crop toward the subject on the right. */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+  z-index: -2;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+  pointer-events: none;
+}
+
+.hero::after {
+  /* Fade the image behind the copy and into the next section. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 88%, transparent) 26%, transparent 58%), linear-gradient(transparent 72%, var(--bg));
+}
+
+.hero> :not(img, .slash) {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: clamp(4.6rem, 11vw, 9.2rem);
+  margin-block: .35rem .8rem;
+  position: relative;
+}
+
+.hero p:not(.tag) {
+  max-width: 28rem;
+  margin-bottom: 1.4rem;
+}
+
+.outline {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: clamp(2px, .2vw, 3px) var(--text);
+}
+
+.tag {
+  display: inline-block;
+  width: fit-content;
+  background: var(--red);
+  color: var(--text);
+  padding: .3rem .7rem;
+  font: 500 .72rem var(--mono);
+  letter-spacing: .06em;
+}
+
+.slash {
+  /* Angled divider at the bottom of the hero. */
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  pointer-events: none;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'><path d='M0 3H358L404 35H732L821 104H1063L1141 3H1440V110H0Z' fill='%23111'/><path d='M0 3H358L404 35H732L821 104H1063L1141 3H1440' fill='none' stroke='%23d90429' stroke-width='5'/></svg>") center / 100% 100% no-repeat;
+}
+
+.hero h1::before {
+  /* Tick marks beside the heading. */
+  content: "";
+  position: absolute;
+  left: -2rem;
+  top: -3.5rem;
+  bottom: -10rem;
+  width: .4rem;
+  border-block: 1px solid #777;
+  background: linear-gradient(#777, #777) left / 1px 100% no-repeat, repeating-linear-gradient(transparent 0 3.9rem, #777 3.9rem 4rem);
+}
+
+.button {
+  display: inline-block;
+  width: fit-content;
+  background: var(--red);
+  color: var(--text);
+  border: 0;
+  padding: .75rem 1rem;
+  font: 700 .875rem var(--body);
+  text-decoration: none;
+}
+
+.button:hover {
+  background: #a9031f;
+  color: var(--text);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.strip {
+  justify-content: space-between;
+  padding-block: 1rem;
+  font: 500 .72rem var(--mono);
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+
+.strip li:first-child::before,
+.strip li:last-child::after {
+  content: "///";
+  color: var(--red);
+  letter-spacing: 0;
+  margin-inline: .75rem;
+}
+
+/* 5. Grid layouts */
+.split,
+.journal,
+.dossier,
+.letters,
+.grid {
+  display: grid;
+  gap: var(--space);
+  align-items: start;
+}
+
+.split {
+  grid-template-columns: minmax(16rem, .9fr) 1.15fr;
+}
+
+.split.even {
+  grid-template-columns: 1fr 1fr;
+}
+
+.split.mid {
+  align-items: center;
+}
+
+.split.form {
+  grid-template-columns: .8fr 1.2fr;
+}
+
+.split.sky {
+  grid-template-columns: .9fr 1.1fr;
+}
+
+.media {
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+}
+
+.journal {
+  grid-template-columns: 1.15fr .85fr;
+}
+
+.pile {
+  display: grid;
+  gap: var(--space);
+}
+
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.dossier {
+  grid-template-columns: 1.15fr .9fr;
+}
+
+/* Place the notes box beside the figure. */
+.dossier .intro {
+  grid-column: 1;
+}
+
+.dossier figure {
+  grid-column: 1;
+}
+
+.dossier .box {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.card {
+  position: relative;
+  background: var(--surface);
+  align-self: stretch;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.card div {
+  padding: 1.1rem 1.15rem 1.25rem;
+}
+
+.journal .card {
+  background: none;
+}
+
+.journal .feature div {
+  padding: .9rem 0 0;
+}
+
+.journal .feature::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.2rem;
+  height: 3px;
+  background: var(--red);
+}
+
+.journal .feature {
+  padding-top: .7rem;
+}
+
+.side {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: .85rem;
+  align-items: center;
+}
+
+.side img {
+  aspect-ratio: 4 / 3;
+  height: 100%;
+}
+
+.side div {
+  padding: 0;
+}
+
+.stretch::after {
+  /* Make the whole card clickable. */
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+figure img {
+  width: 100%;
+}
+
+figcaption {
+  margin-top: .7rem;
+}
+
+.box {
+  background: var(--surface);
+  padding: var(--space);
+}
+
+.box>div+div,
+.notes>div+div {
+  margin-top: 1rem;
+}
+
+/* 6. Tables, glossary, and lists */
+.scroll {
+  /* Let wide tables scroll on narrow screens. */
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: .9rem 1rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+thead {
+  background: var(--surface);
+  font: 500 .72rem var(--mono);
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+
+tbody th {
+  color: var(--text);
+}
+
+dl.terms div {
+  display: grid;
+  grid-template-columns: 4rem minmax(8rem, 12rem) 1fr;
+  gap: .4rem 1rem;
+  align-items: center;
+  padding-block: .95rem;
+  border-top: 1px solid var(--line);
+}
+
+dl.terms div:first-child {
+  border-top: 2px solid var(--red);
+}
+
+dl.terms div::before {
+  /* Prefix each glossary entry with a small label. */
+  content: "TERM";
+  font: 500 .62rem var(--mono);
+  letter-spacing: .14em;
+  color: var(--muted);
+}
+
+dl.terms dt {
+  font-size: 1.7rem;
+}
+
+.lines article,
+.answers article,
+.steps article {
+  border-top: 1px solid var(--line);
+  padding-block: .9rem;
+}
+
+.steps article {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0 1rem;
+  align-items: start;
+}
+
+.steps h3 {
+  font: 700 1.15rem/1.3 var(--body);
+}
+
+.lines h3 {
+  font-size: 1.35rem;
+}
+
+.answers h3,
+.copy h3,
+form h2 {
+  font-family: var(--body);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+form h2 {
+  font-size: 1.35rem;
+}
+
+.stagger article {
+  position: relative;
+  padding-top: .85rem;
+}
+
+.stagger article::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2rem;
+  height: 3px;
+  background: var(--red);
+}
+
+.stagger article:nth-child(2) {
+  margin-top: 2.6rem;
+}
+
+.stagger article:nth-child(3) {
+  margin-top: 4.8rem;
+}
+
+.brief .kicker::before {
+  content: "";
+  display: block;
+  width: 2.2rem;
+  height: 3px;
+  background: var(--red);
+  margin-bottom: .55rem;
+}
+
+/* 7. Contact form */
+form.box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .85rem 1rem;
+  align-content: start;
+}
+
+form.box>h2,
+form.box>p,
+form.box>button,
+form.box>label:nth-of-type(n+3) {
+  /* The first two fields share a row; later fields span both columns. */
+  grid-column: 1 / -1;
+}
+
+form.box button {
+  justify-self: start;
+}
+
+label {
+  display: grid;
+  gap: .35rem;
+  font-weight: 700;
+  font-size: .8rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: .7rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid #777;
+  font: inherit;
+}
+
+.note {
+  font-size: .8rem;
+}
+
+.photo {
+  position: relative;
+}
+
+.photo::before,
+.photo::after {
+  content: "";
+  position: absolute;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 2px solid #fff;
+}
+
+.photo::before {
+  top: .7rem;
+  left: .7rem;
+  border-width: 2px 0 0 2px;
+}
+
+.photo::after {
+  right: .9rem;
+  bottom: 2.4rem;
+  border-width: 0 2px 2px 0;
+}
+
+.tight {
+  padding-block: 0 clamp(2rem, 4vw, 3rem);
+}
+
+/* 8. Sport-specific color themes */
+/* Each body class sets the accent colors for its sport page. */
+.base-jumping {
+  --bg: #201a16;
+  --surface: #32261f;
+  --hl: #f9ad71;
+}
+
+.skydiving {
+  --bg: #0c2637;
+  --surface: #18384c;
+  --hl: #8de5ff;
+}
+
+.wingsuit-flying {
+  --bg: #20172f;
+  --surface: #302342;
+  --hl: #d4b8ff;
+}
+
+:is(.base-jumping, .skydiving, .wingsuit-flying) :is(.header, .footer) {
+  background: #0c0c0c;
+}
+
+:is(.base-jumping, .skydiving, .wingsuit-flying) main .kicker {
+  color: var(--hl);
+}
+
+:is(.base-jumping, .skydiving, .wingsuit-flying) figcaption {
+  color: var(--muted);
+}
+
+:is(.base-jumping, .skydiving, .wingsuit-flying) .ruled::before {
+  background: var(--hl);
+}
+
+:is(.base-jumping, .skydiving, .wingsuit-flying) .button {
+  background: var(--hl);
+  color: #1a120c;
+}
+
+:is(.base-jumping, .skydiving, .wingsuit-flying) .button:hover {
+  filter: brightness(1.08);
+  color: #1a120c;
+}
+
+/* 9. Sport guides */
+.letters {
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2.5rem;
+}
+
+.letters article {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr;
+  gap: .8rem 1rem;
+  align-items: start;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--hl) 45%, transparent);
+}
+
+.letters .kicker {
+  /* Large initial spans both text rows. */
+  font: 900 4.4rem/.8 var(--title);
+  letter-spacing: 0;
+  grid-row: 1 / span 2;
+}
+
+.letters h3,
+.letters p:not(.kicker) {
+  grid-column: 2;
+  margin-block: 0;
+}
+
+.rows article {
+  display: grid;
+  grid-template-columns: 3rem minmax(8rem, 13rem) 1fr;
+  gap: .6rem 1rem;
+  align-items: center;
+  padding: .95rem 1.15rem;
+  border-top: 1px solid color-mix(in srgb, var(--hl) 40%, transparent);
+}
+
+.rows article:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--hl) 40%, transparent);
+}
+
+.rows h3 {
+  color: var(--hl);
+  font-size: 1.7rem;
+}
+
+.frame {
+  position: relative;
+}
+
+.phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: .6rem;
+}
+
+.phases li {
+  padding: .6rem .8rem;
+  background: var(--surface);
+  font: 500 .68rem var(--mono);
+  letter-spacing: .06em;
+  color: var(--hl);
+}
+
+.timeline {
+  margin-top: var(--space);
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 7rem minmax(12rem, 16rem) 1fr;
+  gap: .4rem 1.5rem;
+  align-items: start;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+:is(.base-jumping, .skydiving, .wingsuit-flying) .timeline li {
+  grid-template-columns: 7.5rem 1fr;
+  border-top-color: color-mix(in srgb, var(--hl) 45%, transparent);
+}
+
+.timeline h3 {
+  font-size: 1.35rem;
+}
+
+.year {
+  font: 900 clamp(2.6rem, 4vw, 3.4rem)/.85 var(--title);
+  color: var(--hl, var(--text));
+}
+
+.links {
+  display: grid;
+  gap: .8rem;
+  align-content: start;
+}
+
+.back {
+  margin-top: var(--space);
+}
+
+/* 10. Page-specific layout details */
+.inset {
+  padding: 1rem;
+}
+
+.card.inset div {
+  padding: .9rem 0 0;
+}
+
+.people article {
+  border-top: 1px solid var(--line);
+  padding-top: .6rem;
+}
+
+.pile .card+.card {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space);
+}
+
+.scroll+.box {
+  padding: .8rem 1rem;
+}
+
+.letters article:nth-child(n+3) {
+  border-bottom: 0;
+}
+
+.section>figure {
+  margin-top: var(--space);
+}
+
+.wingsuit-flying .grid article:not(.box) h3 {
+  width: fit-content;
+  border-bottom: 2px solid var(--hl);
+  padding-bottom: .4rem;
+}
+
+:is(.base-jumping, .skydiving, .wingsuit-flying) main>.section:first-child {
+  position: relative;
+  padding-top: 3.5rem;
+}
+
+:is(.base-jumping, .skydiving, .wingsuit-flying) main>.section:first-child::before {
+  content: "";
+  position: absolute;
+  top: 1.9rem;
+  left: var(--side);
+  right: var(--side);
+  height: 2px;
+  background: var(--hl);
+}
+
+:is(.base-jumping, .skydiving, .wingsuit-flying) main>.section+.section {
+  background-image: linear-gradient(#ffffff0a, transparent 7rem);
+}
+
+:is(.base-jumping, .skydiving, .wingsuit-flying) main>.section:nth-child(2) {
+  padding-block: 2rem;
+  background: #0003;
+}
+
+.split.mid>div::before {
+  content: "";
+  display: block;
+  width: 2.2rem;
+  height: 2px;
+  margin-bottom: .5rem;
+  background: var(--hl);
+}
+
+.split.mid>p {
+  font-size: 1.1rem;
+}
+
+@media (min-width: 861px) {
+  :is(.base-jumping, .skydiving, .wingsuit-flying) .split.even {
+    grid-template-columns: 1.35fr 1fr;
+  }
+
+  .steps p:not(.kicker) {
+    /* Place each description beside its heading. */
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* 11. Interaction and motion */
+a {
+  transition: color .25s, background-color .25s, transform .25s, background-size .3s;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+}
+
+.card {
+  overflow: hidden;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.card>img,
+.side>img {
+  transition: transform .6s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--accent);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale .35s ease;
+  z-index: 1;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 1rem 2rem #0008;
+}
+
+.card:hover>img,
+.card:focus-within>img,
+.card:hover.side>img {
+  transform: scale(1.05);
+}
+
+.card:hover::before,
+.card:focus-within::before {
+  scale: 1;
+}
+
+.journal .card:hover,
+.journal .card:focus-within {
+  box-shadow: none;
+}
+
+input,
+select,
+textarea {
+  transition: border-color .25s;
+}
+
+input:hover,
+select:hover,
+textarea:hover,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--text);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    translate: 0 6rem;
+    scale: .96;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+  }
+}
+
+@keyframes acercar {
+  to {
+    scale: 1.2;
+  }
+}
+
+/* Scroll-driven effects; leave them off for reduced-motion users. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+
+    /* Tie reveals to each element's entry into the viewport. */
+    .reveal,
+    .section h2,
+    .timeline li {
+      animation: aparecer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+
+    .hero {
+      /* Keep view() tied to the page scroll, not a nested scrollport. */
+      overflow: clip;
+    }
+
+    .hero>img {
+      animation: acercar linear both;
+      animation-timeline: view();
+      animation-range: exit;
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  /* Collapse the page grids on narrow screens. */
+  .header {
+    grid-template-columns: 1fr;
+  }
+
+  .header nav,
+  .header .kicker {
+    justify-self: start;
+  }
+
+  .split,
+  .split.even,
+  .split.form,
+  .split.sky,
+  .media,
+  .journal,
+  .dossier,
+  .letters,
+  form.box {
+    grid-template-columns: 1fr;
+  }
+
+  .dossier .box {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .side {
+    grid-template-columns: 8.5rem 1fr;
+  }
+
+  .rows article,
+  .steps article,
+  .timeline li,
+  dl.terms div {
+    grid-template-columns: 1fr;
+  }
+
+  .stagger article:nth-child(n) {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Disable transitions for users who prefer less motion. */
+  * {
+    transition: none !important;
+  }
+}
+
+.form h1 {
+  font-size: clamp(3rem, 5.6vw, 5.2rem);
+}
+
+.split:has(.terms) h2 {
+  max-width: 8ch;
+}
+
+.rows article:first-child {
+  border-top: 0;
+}
+
+.rows article:last-child {
+  border-bottom: 0;
+}
+
+/* Image aspect ratios */
+.base-jumping figure img,
+.skydiving figure img,
+.wingsuit-flying figure img,
+.photo img,
+.media img {
+  object-fit: cover;
+}
+
+.base-jumping figure img {
+  aspect-ratio: 16 / 11;
+}
+
+.skydiving figure img {
+  aspect-ratio: 9 / 5;
+}
+
+.wingsuit-flying figure img {
+  aspect-ratio: 11 / 4;
+}
+
+.photo img {
+  aspect-ratio: 7 / 2;
+}
+
+.media img {
+  aspect-ratio: 13 / 9;
+}
+
+.journal .feature img {
+  aspect-ratio: 2 / 1;
+}
+
+.inset img {
+  aspect-ratio: 5 / 2;
+}
